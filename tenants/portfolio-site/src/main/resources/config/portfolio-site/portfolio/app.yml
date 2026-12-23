@@ -1,0 +1,11 @@
+# Portfolio: a static single-page React site (no backend, no login, no database).
+framework:
+  ui:
+    # The site marks its elements with test-id="<section>__<name>_<type>", not data-testid
+    testIdAttribute: "test-id"
+  quality:
+    console:
+      # Console errors the site is known to log, one pattern per defect (see ConsoleErrors)
+      allow:
+        # No <link rel="icon">: the browser asks for /favicon.ico at the server root and gets a 404 (SeoTest#pageDeclaresAnIcon)
+        faviconMissing: "/favicon\\.ico .*404"

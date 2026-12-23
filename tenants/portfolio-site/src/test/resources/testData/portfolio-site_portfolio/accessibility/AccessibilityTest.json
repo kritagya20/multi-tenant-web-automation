@@ -1,0 +1,9 @@
+{
+  "pageHasNoViolationsInEachTheme": {
+    "cases": [
+      { "theme": "solar" },
+      { "theme": "cosmic" },
+      { "theme": "starlight" }
+    ]
+  }
+}

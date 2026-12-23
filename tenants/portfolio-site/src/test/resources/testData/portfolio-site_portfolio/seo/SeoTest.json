@@ -1,0 +1,9 @@
+{
+  "titleAndDescriptionAreSet": {
+    "title": "Kritagya Singh Chouhan — Software Engineer | Backend Systems & Reliability",
+    "min_description_length": 50
+  },
+  "structuredDataDescribesThePage": {
+    "types": ["WebSite", "ProfilePage"]
+  }
+}

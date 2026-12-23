@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Every test of the portfolio site against the local production build, then the first impression again on a slow
+     network. Leaves out the stats freshness check: a local build carries the stats of the day it was built (see the
+     prod smoke). NoWebGlTest fails until the site survives a browser without WebGL;
+     SeoTest has two tests that fail until the page has a share image and a tab icon; the accessibility tests fail
+     until the defects named in their class comments are fixed. -->
+<suite name="portfolio-site Portfolio Regression" verbose="1">
+
+    <parameter name="tenant" value="portfolio-site"/>
+    <parameter name="app" value="portfolio"/>
+    <parameter name="env" value="local"/>
+    <parameter name="debugger" value="false"/>
+
+    <listeners>
+        <listener class-name="com.web.automation.core.execution.TestExecutionListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentReportListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentMethodListener"/>
+    </listeners>
+
+    <test name="Portfolio regression">
+        <parameter name="mode" value="ui"/>
+        <parameter name="browser" value="chrome-headless"/>
+        <parameter name="network" value="normal"/>
+        <classes>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.hero.HeroTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.navigation.NavigationTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.navigation.MobileNavigationTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.theme.ThemeTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.about.AboutTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.experience.ExperienceTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.projects.ProjectsTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactNegativeTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.footer.FooterTest">
+                <methods>
+                    <exclude name="statsFileIsFresh"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.resilience.NoWebGlTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.console.ConsoleErrorsTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.seo.SeoTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.accessibility.AccessibilityTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.accessibility.KeyboardAccessibilityTest"/>
+        </classes>
+    </test>
+
+    <test name="Portfolio regression - slow 3G">
+        <parameter name="mode" value="ui"/>
+        <parameter name="browser" value="chrome-headless"/>
+        <parameter name="network" value="slow3g"/>
+        <classes>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.hero.HeroTest">
+                <methods>
+                    <include name="heroIntroducesOwner"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.footer.FooterTest">
+                <methods>
+                    <include name="visitorCountComesFromStatsFile"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

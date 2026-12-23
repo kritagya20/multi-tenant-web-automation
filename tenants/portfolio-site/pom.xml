@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ===== portfolio-site: personal sites; one app so far, portfolio (a static React site) ===== -->
+    <!-- Packages: com.web.automation.portfolio_site_portfolio. Config: config/portfolio-site/tenant.yml and config/portfolio-site/portfolio/.
+         The site has no backend, login or database: the UI tests use framework-ui, and framework-api is here only for the
+         endpoint contracts (which static files a visit downloads) that the load tests in src/load/portfolio read. -->
+    <parent>
+        <groupId>com.web.automation</groupId>
+        <artifactId>tenants</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>portfolio-site</artifactId>
+    <packaging>jar</packaging>
+    <name>Tenant - portfolio-site</name>
+    <description>Portfolio site: UI, static-file and load test code, configuration and suites.</description>
+
+    <properties>
+        <!-- The load tests read this module's configuration and endpoints (tenants/pom.xml, profiles export-config and export-contracts).
+             The app comes from -Dexport.app on the command line. -->
+        <export.skip>false</export.skip>
+        <export.tenant>portfolio-site</export.tenant>
+        <export.queries.dir>${project.basedir}/src/test/resources/queries/${export.app}</export.queries.dir>
+        <export.secrets.file>${project.basedir}/.taf-secrets.yml</export.secrets.file>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.web.automation</groupId>
+            <artifactId>framework-ui</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.web.automation</groupId>
+            <artifactId>framework-api</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- TestNG suite wiring comes from tenants/pom.xml (property testng.suite.file, set by the profiles below) -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- ===== Suite selection: mvn test -pl tenants/portfolio-site -am -P<id> "-Dframework.skipTests" =====
+         There is no default suite: a mistyped -P would otherwise silently run it (Maven only warns about an unknown
+         profile). Without -P<id> or -Dtestng.suite.file the run stops at once. -->
+    <profiles>
+        <profile>
+            <id>portfolio-smoke</id>
+            <properties>
+                <testng.suite.file>portfolio-site-portfolio-smoke.xml</testng.suite.file>
+            </properties>
+        </profile>
+        <profile>
+            <id>portfolio-regression</id>
+            <properties>
+                <testng.suite.file>portfolio-site-portfolio-regression.xml</testng.suite.file>
+            </properties>
+        </profile>
+        <profile>
+            <id>portfolio-prod-smoke</id>
+            <properties>
+                <testng.suite.file>portfolio-site-portfolio-prod-smoke.xml</testng.suite.file>
+            </properties>
+        </profile>
+        <profile>
+            <id>troubleshoot</id>
+            <properties>
+                <testng.suite.file>portfolio-site-troubleshoot.xml</testng.suite.file>
+            </properties>
+        </profile>
+    </profiles>
+</project>

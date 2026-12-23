@@ -1,0 +1,9 @@
+{
+  "_comment": "Editor and tsc settings for this folder: the same compiler options as framework/framework-load (gate G14 checks these files from there). Without this file an editor type-checks the folder with TypeScript defaults (ES5 library, no .ts import paths).",
+  "extends": "../../../../../framework/framework-load/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../../../../../framework/framework-load/node_modules/@types"]
+  },
+  "include": ["**/*.ts", "../../../../../framework/framework-load/core/**/*.d.ts"],
+  "exclude": []
+}

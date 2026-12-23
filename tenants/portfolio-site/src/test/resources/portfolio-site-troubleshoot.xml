@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Scratch suite for a local investigation: point the class list at what you are debugging, run with a visible
+     browser if you want to watch it. Never part of a pipeline. -->
+<suite name="portfolio-site Troubleshoot" verbose="1">
+
+    <parameter name="tenant" value="portfolio-site"/>
+    <parameter name="debugger" value="true"/>
+
+    <listeners>
+        <listener class-name="com.web.automation.core.execution.TestExecutionListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentReportListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentMethodListener"/>
+    </listeners>
+
+    <test name="Portfolio - troubleshoot">
+        <parameter name="app" value="portfolio"/>
+        <parameter name="env" value="local"/>
+        <parameter name="mode" value="ui"/>
+        <parameter name="browser" value="chrome-headless"/>
+        <parameter name="network" value="normal"/>
+        <classes>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactTest"/>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

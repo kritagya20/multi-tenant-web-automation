@@ -1,0 +1,3 @@
+# The live site on GitHub Pages. Only read-only checks run here: the contact form never submits (mailto is intercepted).
+ui:
+  baseUrl: "https://kritagya20.github.io/portfolio-website-react/"

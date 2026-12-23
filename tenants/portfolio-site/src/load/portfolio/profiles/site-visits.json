@@ -1,0 +1,57 @@
+{
+  "activeLevel": "L0",
+  "defaults": {
+    "thinkTimeSeconds": { "min": 1, "max": 3 },
+    "estimatedIterationSeconds": { "firstVisit": 4, "returningVisit": 4, "resumeDownload": 1 }
+  },
+  "levels": {
+    "L0": {
+      "description": "Smoke: each kind of visit once, every call logged",
+      "mode": "smoke",
+      "smokeFlows": ["firstVisit", "returningVisit", "resumeDownload"],
+      "thinkTimeSeconds": { "min": 0, "max": 0 },
+      "estimatedIterationSeconds": { "firstVisit": 1, "returningVisit": 1, "resumeDownload": 1 }
+    },
+    "L1": {
+      "description": "Steady traffic: about 100 visits a minute for one minute",
+      "mode": "load",
+      "visitsPerHour": { "firstVisit": 3600, "returningVisit": 1800, "resumeDownload": 600 },
+      "stages": [{ "duration": "10s", "factor": 1 }, { "duration": "1m", "factor": 1 }, { "duration": "5s", "factor": 0 }]
+    },
+    "L2": {
+      "description": "Spike: the link is shared and traffic jumps to ten times the steady rate, then falls back",
+      "mode": "load",
+      "requiresConfirm": true,
+      "visitsPerHour": { "firstVisit": 3600, "returningVisit": 1800, "resumeDownload": 600 },
+      "stages": [
+        { "duration": "10s", "factor": 1 },
+        { "duration": "10s", "factor": 10 },
+        { "duration": "40s", "factor": 10 },
+        { "duration": "10s", "factor": 1 },
+        { "duration": "10s", "factor": 1 },
+        { "duration": "5s", "factor": 0 }
+      ]
+    }
+  },
+  "http": { "timeout": "10s", "sendTraceHeaders": false },
+  "thresholds": {
+    "stepP95Ms": {
+      "open_home_page": 25,
+      "load_page_assets": 60,
+      "load_background_assets": 75,
+      "get_visitor_stats": 25,
+      "get_service_worker": 25,
+      "revalidate_home_page": 25,
+      "revalidate_assets": 25,
+      "revalidate_service_worker": 25,
+      "download_resume": 25
+    },
+    "unexpectedResponseRateMax": 0.001,
+    "flowSuccessRateMin": 0.999,
+    "abortWhenUnexpectedRateAbove": 0.2,
+    "abortDelay": "15s",
+    "maxDroppedIterations": 0,
+    "generatorCpuMaxPercent": 80
+  },
+  "safety": { "maxVUs": 150, "maxPoolAgeMinutes": 60, "setupTimeout": "30s", "teardownTimeout": "30s" }
+}

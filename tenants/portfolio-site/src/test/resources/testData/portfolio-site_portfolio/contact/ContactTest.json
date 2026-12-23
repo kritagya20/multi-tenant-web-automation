@@ -1,0 +1,12 @@
+{
+  "validMessageOpensMailClient": {
+    "name": null,
+    "email": "visitor@example.com",
+    "message": "Hello Kritagya, I would like to talk about a backend role. Are you free for a call next week?"
+  },
+  "minimumLengthValuesAreAccepted": {
+    "name": "Al",
+    "email": "a@b.co",
+    "message": "Hi yo"
+  }
+}

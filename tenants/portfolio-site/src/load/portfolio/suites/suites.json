@@ -1,0 +1,17 @@
+{
+  "suites": {
+    "smoke": {
+      "description": "Each kind of visit once",
+      "profile": "site-visits",
+      "env": "local",
+      "runs": [{ "name": "smoke", "level": "L0" }]
+    },
+    "steady": {
+      "description": "Smoke, then a minute of steady traffic",
+      "profile": "site-visits",
+      "env": "local",
+      "stopOnFail": true,
+      "runs": [{ "name": "smoke", "level": "L0" }, { "name": "steady-traffic", "level": "L1" }]
+    }
+  }
+}

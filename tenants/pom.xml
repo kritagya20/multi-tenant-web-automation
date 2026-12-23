@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ===== Parent and aggregator of every tenant/app test module ===== -->
+    <!-- Layout: one module per tenant, tenants/<tenant>; its apps are packages of that module.
+         Add a module here for each tenant (a new app of a tenant is a package in its tenant module). -->
+    <parent>
+        <groupId>com.web.automation</groupId>
+        <artifactId>multi-tenant-web-automation</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>tenants</artifactId>
+    <packaging>pom</packaging>
+    <name>Tenants - App Test Modules</name>
+    <description>Aggregator and shared test-module build settings for all tenant/app suites.</description>
+
+    <!-- One module per tenant -->
+    <modules>
+        <module>portfolio-site</module>
+    </modules>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!-- Runs the TestNG suite chosen by the active profile (property testng.suite.file) -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <configuration>
+                        <suiteXmlFiles>
+                            <suiteXmlFile>src/test/resources/${testng.suite.file}</suiteXmlFile>
+                        </suiteXmlFiles>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+
+    <properties>
+        <!-- Exports for load testing are off unless a module turns them on (export.skip=false, export.tenant, export.app).
+             export.queries.dir and export.secrets.file default to the per-app module layout; a tenant module sets its own. -->
+        <export.skip>true</export.skip>
+        <export.dir>${project.build.directory}/exports</export.dir>
+        <export.queries.dir>${project.basedir}/src/test/resources/queries</export.queries.dir>
+        <export.secrets.file>${project.basedir}/../.taf-secrets.yml</export.secrets.file>
+    </properties>
+
+    <profiles>
+        <!-- mvn -pl <module> -am process-test-classes -Pexport-config "-Dframework.skipTests" "-Dexport.env=<env>" "-Dexport.mode=<ui|api>" [-Dexport.app=<app> for a tenant module]
+             Writes target/exports/<tenant>-<app>-<env>/config.json: the resolved configuration WITH SECRETS. Delete it after the run. -->
+        <profile>
+            <id>export-config</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>export-config</id>
+                                <phase>process-test-classes</phase>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                                <configuration>
+                                    <skip>${export.skip}</skip>
+                                    <mainClass>com.web.automation.core.export.ConfigExporter</mainClass>
+                                    <classpathScope>test</classpathScope>
+                                    <!-- exec:java runs inside Maven's JVM, whose working directory is where mvn started (the repo
+                                         root for perf.ps1), so the secrets file is named: it sits in the tenant folder (export.secrets.file) -->
+                                    <systemProperties>
+                                        <systemProperty>
+                                            <key>taf.secrets.file</key>
+                                            <value>${export.secrets.file}</value>
+                                        </systemProperty>
+                                    </systemProperties>
+                                    <arguments>
+                                        <argument>--tenant</argument><argument>${export.tenant}</argument>
+                                        <argument>--app</argument><argument>${export.app}</argument>
+                                        <argument>--env</argument><argument>${export.env}</argument>
+                                        <argument>--mode</argument><argument>${export.mode}</argument>
+                                        <argument>--out</argument><argument>${export.dir}/${export.tenant}-${export.app}-${export.env}/config.json</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <!-- mvn -pl <module> -am process-test-classes -Pexport-contracts "-Dframework.skipTests" [-Dexport.app=<app> for a tenant module]
+             Writes target/exports/contracts/<tenant>-<app>/endpoints.json and queries.json: one folder per app, so the apps of a tenant module do not overwrite each other (no secrets; not environment specific). -->
+        <profile>
+            <id>export-contracts</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.codehaus.mojo</groupId>
+                        <artifactId>exec-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>export-contracts</id>
+                                <phase>process-test-classes</phase>
+                                <goals>
+                                    <goal>java</goal>
+                                </goals>
+                                <configuration>
+                                    <skip>${export.skip}</skip>
+                                    <mainClass>com.web.automation.api.export.ContractExporter</mainClass>
+                                    <classpathScope>test</classpathScope>
+                                    <arguments>
+                                        <argument>--classes</argument><argument>classpath</argument>
+                                        <argument>--queries</argument><argument>${export.queries.dir}</argument>
+                                        <argument>--out</argument><argument>${export.dir}/contracts/${export.tenant}-${export.app}</argument>
+                                    </arguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>

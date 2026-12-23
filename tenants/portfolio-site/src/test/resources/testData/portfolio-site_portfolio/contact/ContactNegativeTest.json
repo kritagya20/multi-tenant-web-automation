@@ -1,0 +1,27 @@
+{
+  "shortNameIsRejected": {
+    "name": "A",
+    "email": "visitor@example.com",
+    "message": "Hello, this is a valid message."
+  },
+  "invalidEmailIsRejected": {
+    "name": "Visitor",
+    "emails": ["visitor", "visitor@", "visitor@example", "visitor@exa mple.com"],
+    "message": "Hello, this is a valid message."
+  },
+  "shortMessageIsRejected": {
+    "name": "Visitor",
+    "email": "visitor@example.com",
+    "message": "Hey"
+  },
+  "whitespaceOnlyNameIsRequired": {
+    "name": "   ",
+    "email": "visitor@example.com",
+    "message": "Hello, this is a valid message."
+  },
+  "errorClearsWhenFieldIsCorrected": {
+    "email": "visitor@example.com",
+    "message": "Hello, this is a valid message.",
+    "corrected_name": "Visitor"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "heroIntroducesOwner": {
+    "title": "Hi, I\u2019m Kritagya.",
+    "typewriter": "Software Engineer \u2014 Backend Systems"
+  },
+  "skillTagOpensItsProject": {
+    "skill_tag_count": 7,
+    "skill_tag": "Redis & Caching",
+    "project_number": "02"
+  }
+}

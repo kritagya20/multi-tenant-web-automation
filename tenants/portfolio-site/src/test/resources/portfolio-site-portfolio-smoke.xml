@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Smoke of the portfolio site against the local production build (npm run build, then npx vite preview).
+     One check per section, desktop and phone navigation: minutes, run before every push of the site. -->
+<suite name="portfolio-site Portfolio Smoke" verbose="1">
+
+    <parameter name="tenant" value="portfolio-site"/>
+    <parameter name="app" value="portfolio"/>
+    <parameter name="env" value="local"/>
+    <parameter name="debugger" value="false"/>
+
+    <listeners>
+        <listener class-name="com.web.automation.core.execution.TestExecutionListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentReportListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentMethodListener"/>
+    </listeners>
+
+    <test name="Portfolio smoke - desktop and phone">
+        <parameter name="mode" value="ui"/>
+        <parameter name="browser" value="chrome-headless"/>
+        <parameter name="network" value="normal"/>
+        <classes>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.hero.HeroTest">
+                <methods>
+                    <include name="heroIntroducesOwner"/>
+                    <include name="exploreLeadsToAbout"/>
+                    <include name="resumeLinkServesPdf"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.navigation.NavigationTest">
+                <methods>
+                    <include name="navLinksReachEverySection"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.navigation.MobileNavigationTest">
+                <methods>
+                    <include name="menuOpensAndCloses"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.theme.ThemeTest">
+                <methods>
+                    <include name="toggleCyclesThroughThemes"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.experience.ExperienceTest">
+                <methods>
+                    <include name="everyRoleShowsItsHighlights"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.projects.ProjectsTest">
+                <methods>
+                    <include name="carouselStepsThroughEveryProject"/>
+                    <include name="projectLinksPointToRepositories"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactTest">
+                <methods>
+                    <include name="validMessageOpensMailClient"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.contact.ContactNegativeTest">
+                <methods>
+                    <include name="emptyFormShowsEveryRequiredMessage"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.footer.FooterTest">
+                <methods>
+                    <include name="visitorCountComesFromStatsFile"/>
+                    <include name="socialLinksPointToProfiles"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.portfolio_site_portfolio.ui.console.ConsoleErrorsTest"/>
+        </classes>
+    </test>
+
+</suite>

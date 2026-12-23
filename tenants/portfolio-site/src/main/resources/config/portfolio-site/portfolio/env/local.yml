@@ -1,0 +1,15 @@
+# The production build served by "npm run build && npx vite preview" in the portfolio repository (port 4173).
+# Testing the build, not the dev server, also covers the base path and the service worker of the deployed site.
+ui:
+  baseUrl: "http://localhost:4173/portfolio-website-react/"
+# Load tests (src/load/portfolio) run in this environment only. env/prod.yml has no api.services on purpose: GitHub Pages
+# is not ours to load, and without a service URL the load CLI cannot build a target for it.
+api:
+  services:
+    site:
+      # The address, not "localhost": vite preview binds that name to IPv6 only and k6 connects over IPv4, so serve the build
+      # with --host 127.0.0.1 (a browser reaches it under either name)
+      baseUrl: "http://127.0.0.1:4173/portfolio-website-react"
+load:
+  # There is no database to check against. "mock" is the load engine's local-only setting: it refuses any host but this machine.
+  dataSource: "mock"
