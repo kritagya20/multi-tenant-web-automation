@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- ===== HTTP API layer of the framework ===== -->
+    <!-- Depends on framework-core only (no Selenium). Names no tenant and no tenant header: tenants plug in through ApiAuthProvider. -->
+    <parent>
+        <groupId>com.web.automation</groupId>
+        <artifactId>multi-tenant-web-automation</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>framework-api</artifactId>
+    <packaging>jar</packaging>
+    <name>Framework API - REST Layer</name>
+    <description>REST client, request capture, validation, security checks and API evidence for API tests.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.web.automation</groupId>
+            <artifactId>framework-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>rest-assured</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.rest-assured</groupId>
+            <artifactId>json-schema-validator</artifactId>
+        </dependency>
+    </dependencies>
+
+    <profiles>
+        <!-- mvn ... -am "-Dframework.skipTests" : run a tenant suite without also running the framework's own unit tests -->
+        <profile>
+            <id>skip-framework-tests</id>
+            <activation>
+                <property>
+                    <name>framework.skipTests</name>
+                </property>
+            </activation>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-surefire-plugin</artifactId>
+                        <configuration>
+                            <skipTests>true</skipTests>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>
