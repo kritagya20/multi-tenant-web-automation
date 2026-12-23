@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- What one client address may do. Local server with its default limits (README.md); with the raised limits every test fails. -->
+<suite name="droplink Web Limits" verbose="1">
+
+    <parameter name="tenant" value="droplink"/>
+    <parameter name="app" value="web"/>
+    <parameter name="env" value="local"/>
+    <parameter name="debugger" value="false"/>
+
+    <listeners>
+        <listener class-name="com.web.automation.core.execution.TestExecutionListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentReportListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentMethodListener"/>
+    </listeners>
+
+    <test name="Droplink limits">
+        <parameter name="mode" value="api"/>
+        <classes>
+            <class name="com.web.automation.droplink_web.api.limits.LimitsApiNegativeTest"/>
+        </classes>
+    </test>
+
+</suite>

@@ -1,0 +1,22 @@
+{
+  "publicCodeHoldsNoSurprises": {
+    "origins": [
+      "https://droplink-server-wzoa.onrender.com",
+      "https://github.com",
+      "https://kritagya20.github.io",
+      "https://www.linkedin.com",
+      "https://example.com",
+      "https://react.dev",
+      "http://www.w3.org"
+    ]
+  },
+  "serverLearnsNeitherSecretNorFile": {
+    "file_name": "salary-letter.pdf",
+    "file_bytes": 300000
+  },
+  "nothingIsKeptInTheBrowser": {
+    "allowed": [
+      "droplink-theme"
+    ]
+  }
+}

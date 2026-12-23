@@ -1,0 +1,10 @@
+{
+  "onlyGetIsAnswered": {
+    "methods": [
+      "POST",
+      "PUT",
+      "DELETE"
+    ],
+    "status": 405
+  }
+}

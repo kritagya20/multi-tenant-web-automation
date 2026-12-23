@@ -1,0 +1,17 @@
+{
+  "tooManyJoinsAreRefused": {
+    "allowed": 10,
+    "unknown_code": "ZZZZZZZZ"
+  },
+  "tooManyNewRoomsAreRefused": {
+    "allowed": 10
+  },
+  "tooManyConnectionsAreRefused": {
+    "allowed": 20,
+    "refused_status": 429
+  },
+  "forwardedForHeaderChangesNothing": {
+    "allowed": 10,
+    "unknown_code": "ZZZZZZZZ"
+  }
+}

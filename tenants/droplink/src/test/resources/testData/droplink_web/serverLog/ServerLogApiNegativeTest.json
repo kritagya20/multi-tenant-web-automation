@@ -1,0 +1,5 @@
+{
+  "logKeepsSecretsOut": {
+    "signal_data": "connection-details-marker"
+  }
+}

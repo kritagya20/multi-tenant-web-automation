@@ -1,0 +1,34 @@
+{
+  "brokenMessagesAreRefused": {
+    "messages": [
+      {
+        "kind": "malformed JSON",
+        "text": "{"
+      },
+      {
+        "kind": "extra field",
+        "text": "{\"v\":1,\"type\":\"create\",\"x\":\"1\"}"
+      },
+      {
+        "kind": "repeated field",
+        "text": "{\"v\":1,\"type\":\"create\",\"type\":\"create\"}"
+      },
+      {
+        "kind": "wrong case",
+        "text": "{\"V\":1,\"type\":\"create\"}"
+      },
+      {
+        "kind": "reserved type",
+        "text": "{\"v\":1,\"type\":\"relay_request\"}"
+      }
+    ],
+    "binary_content": "{\"v\":1,\"type\":\"create\"}"
+  },
+  "wrongVersionAndWrongStepAreRefused": {
+    "wrong_version": "{\"v\":2,\"type\":\"create\"}",
+    "wrong_step": "{\"v\":1,\"type\":\"ping\"}"
+  },
+  "tooLargeMessageClosesTheConnection": {
+    "code_length": 17000
+  }
+}

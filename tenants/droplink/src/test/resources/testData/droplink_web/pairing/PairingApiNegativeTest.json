@@ -1,0 +1,8 @@
+{
+  "staleRequestCannotBeApproved": {
+    "stale_request_id": "AAAAAAAAAAAAAAAAAAAAAAAAAA"
+  },
+  "deadCodesGiveOneAnswer": {
+    "unknown_code": "ZZZZZZZZ"
+  }
+}

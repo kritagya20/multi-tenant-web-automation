@@ -1,0 +1,14 @@
+# The production build of the page and the server, both started from a clone of the Droplink repository (see README.md).
+ui:
+  # The server accepts connections from this origin only (its ALLOWED_ORIGINS)
+  baseUrl: "http://localhost:15174/"
+api:
+  services:
+    signalling:
+      baseUrl: "http://127.0.0.1:18080"
+droplink:
+  # What the server prints, written there by the start command in README.md; relative to this module
+  serverLog: "logs/droplink-server.log"
+  # Droplink's own tests with a real attacker in between; only its dev server has them (see README.md)
+  attackPage: "http://localhost:15176/browser-tests/"
+  attackPageTimeoutSeconds: 90

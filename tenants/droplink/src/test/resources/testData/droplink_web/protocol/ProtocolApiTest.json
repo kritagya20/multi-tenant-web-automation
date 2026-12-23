@@ -1,0 +1,8 @@
+{
+  "createAnswersWithCodeAndToken": {
+    "code_length": 8,
+    "token_length": 26,
+    "code_life_seconds": 600,
+    "room_life_seconds": 1800
+  }
+}

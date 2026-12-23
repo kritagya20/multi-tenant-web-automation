@@ -23,6 +23,7 @@
     <!-- One module per tenant -->
     <modules>
         <module>portfolio-site</module>
+        <module>droplink</module>
     </modules>
 
     <build>

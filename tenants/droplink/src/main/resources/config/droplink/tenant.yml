@@ -1,0 +1,1 @@
+# Tenant droplink. Values every app of the tenant shares go here; there is one app, so it sets its own.

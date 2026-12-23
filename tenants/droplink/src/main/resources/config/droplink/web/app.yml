@@ -1,0 +1,8 @@
+# Droplink web: the page (React) and the server that pairs two browsers (Go, WebSocket). No login, no database.
+framework:
+  api:
+    # The server answers at once; a message that takes longer than this is missing
+    readTimeoutMs: 5000
+droplink:
+  # How long a screen may take to change after the other device did something, joining the two directly included
+  screenTimeoutSeconds: 15

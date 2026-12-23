@@ -1,0 +1,14 @@
+{
+  "otherSitesMayNotConnect": {
+    "origin": "https://other-site.example",
+    "status": 403
+  },
+  "brokenClientAddressIsRefused": {
+    "client_address": "nonsense",
+    "status": 400
+  },
+  "forgedClientAddressIsRefusedLive": {
+    "client_address": "203.0.113.7",
+    "status": 403
+  }
+}

@@ -1,0 +1,14 @@
+# The live site (Cloudflare) and server (Render). Neither host is ours: only what a visitor does, no load and no scans.
+ui:
+  baseUrl: "https://droplink.kritagya2022.workers.dev/"
+api:
+  services:
+    signalling:
+      baseUrl: "https://droplink-server-wzoa.onrender.com"
+    site:
+      baseUrl: "https://droplink.kritagya2022.workers.dev"
+framework:
+  api:
+    # The free server sleeps when unused and takes up to a minute to wake
+    connectTimeoutMs: 90000
+    readTimeoutMs: 90000

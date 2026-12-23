@@ -1,0 +1,43 @@
+{
+  "chosenFileOpensTheInvitation": {
+    "file_name": "holiday-plan.pdf",
+    "file_bytes": 1000000,
+    "file_type": "PDF document, ends in .pdf, 1.0 MB"
+  },
+  "droppedFileOpensTheInvitation": {
+    "file_name": "holiday-photo.jpg",
+    "file_bytes": 2500,
+    "file_type": "Photo, ends in .jpg, 2.5 KB"
+  },
+  "largestFileIsAllowed": {
+    "file_name": "largest.mp4",
+    "file_bytes": 50000000,
+    "file_type": "Video, ends in .mp4, 50.0 MB"
+  },
+  "oddNamesAreShownSafely": {
+    "file_bytes": 1000,
+    "phone_width": 390,
+    "phone_height": 844,
+    "files": [
+      {
+        "name": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt",
+        "shown": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.txt",
+        "type": "Text, ends in .txt, 1.0 KB"
+      },
+      {
+        "name": "party 🎉.jpg",
+        "shown": "party 🎉.jpg",
+        "type": "Photo, ends in .jpg, 1.0 KB"
+      },
+      {
+        "name": "invoice‮gpj.exe",
+        "shown": "invoicegpj.exe",
+        "type": "Program, ends in .exe, 1.0 KB"
+      }
+    ]
+  },
+  "sameFileCanBeChosenTwice": {
+    "file_name": "photo.jpg",
+    "file_bytes": 2000
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "emptyFileIsRefused": {
+    "file_name": "empty.txt",
+    "file_bytes": 0,
+    "problem": "That file is empty, or it is a folder. Zip a folder first, then send the zip."
+  },
+  "oneByteTooManyIsRefused": {
+    "file_name": "too-large.mp4",
+    "file_bytes": 50000001,
+    "problem": "That one is 50.0 MB. Droplink takes files up to 50 MB."
+  },
+  "twoFilesAtOnceAreRefused": {
+    "file_names": [
+      "first.txt",
+      "second.txt"
+    ],
+    "file_bytes": 1000,
+    "problem": "One file at a time for now. To send several, zip them first."
+  },
+  "draggedTextIsIgnored": {
+    "text": "just some words"
+  }
+}

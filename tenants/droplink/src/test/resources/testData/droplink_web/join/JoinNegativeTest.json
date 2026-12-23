@@ -1,0 +1,32 @@
+{
+  "textThatIsNoCodeIsRefused": {
+    "codes": [
+      "",
+      "ABCD123",
+      "ABCD12345",
+      "ABCD-12!4",
+      "ABCD-123U"
+    ],
+    "error": "That does not look right. A code has 8 letters and numbers, like ABCD-1234."
+  },
+  "damagedLinkWarns": {
+    "links": [
+      {
+        "kind": "no secret",
+        "after_hash": "ABCD1234"
+      },
+      {
+        "kind": "secret cut short",
+        "after_hash": "ABCD1234.short"
+      },
+      {
+        "kind": "a part too many",
+        "after_hash": "ABCD1234.aaaaaaaaaaaaaaaaaaaaaa.extra"
+      }
+    ],
+    "warning": "That link is missing its last part. Ask for it again, and copy all of it."
+  },
+  "deadCodesLookAlike": {
+    "unknown_code": "ZZZZ0000"
+  }
+}

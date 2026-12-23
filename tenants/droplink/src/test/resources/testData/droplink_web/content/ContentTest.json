@@ -1,0 +1,34 @@
+{
+  "menuScrollsToEverySection": {
+    "screen_width": 1280,
+    "screen_height": 720,
+    "sections": [
+      "how",
+      "questions",
+      "maker"
+    ]
+  },
+  "questionsOpenInPlace": {
+    "questions": 12,
+    "opened": [
+      2,
+      5,
+      9
+    ]
+  },
+  "outsideLinksAreSafe": {
+    "links": {
+      "maker__portfolio_link": "https://kritagya20.github.io/portfolio-website-react/",
+      "maker__github_link": "https://github.com/kritagya20",
+      "maker__linkedin_link": "https://www.linkedin.com/in/kritagyachouhan/",
+      "footer__code_link": "https://github.com/kritagya20/Droplink",
+      "footer__problems_link": "https://github.com/kritagya20/Droplink/issues"
+    },
+    "target": "_blank",
+    "rel": "noopener noreferrer"
+  },
+  "sessionShowsOnlyTheSession": {
+    "home_sections": 3,
+    "dialog_title": "Good questions"
+  }
+}

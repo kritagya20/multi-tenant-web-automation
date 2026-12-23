@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- The shortest proof that two people can connect safely, against the local site and server (README.md). -->
+<suite name="droplink Web Smoke" verbose="1">
+
+    <parameter name="tenant" value="droplink"/>
+    <parameter name="app" value="web"/>
+    <parameter name="env" value="local"/>
+    <parameter name="debugger" value="false"/>
+
+    <listeners>
+        <listener class-name="com.web.automation.core.execution.TestExecutionListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentReportListener"/>
+        <listener class-name="com.web.automation.reporting.extent.ExtentMethodListener"/>
+    </listeners>
+
+    <test name="Droplink smoke">
+        <parameter name="mode" value="ui"/>
+        <parameter name="browser" value="chrome-headless"/>
+        <parameter name="network" value="normal"/>
+        <classes>
+            <class name="com.web.automation.droplink_web.ui.home.HomeTest">
+                <methods>
+                    <include name="chosenFileOpensTheInvitation"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.droplink_web.ui.invite.InviteTest">
+                <methods>
+                    <include name="linkAndCodeBelongTogether"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.droplink_web.ui.invite.InviteNegativeTest">
+                <methods>
+                    <include name="openedLinkDoesNothingByItself"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.droplink_web.ui.join.JoinTest">
+                <methods>
+                    <include name="bothSeeTheSameNumber"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.droplink_web.ui.approval.ApprovalTest"/>
+            <class name="com.web.automation.droplink_web.ui.line.LineTest">
+                <methods>
+                    <include name="linkGivesACheckedLine"/>
+                </methods>
+            </class>
+            <class name="com.web.automation.droplink_web.ui.line.LineNegativeTest"/>
+            <class name="com.web.automation.droplink_web.ui.security.SecurityTest">
+                <methods>
+                    <include name="serverLearnsNeitherSecretNorFile"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>
