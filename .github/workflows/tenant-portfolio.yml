@@ -1,0 +1,148 @@
+name: Portfolio tenant tests
+
+# Runs the portfolio-site tenant suite against the deployed portfolio.
+# Triggered by the portfolio repo after it deploys (repository_dispatch),
+# manually, or nightly for a fuller regression. Reports are published to
+# this repo's GitHub Pages and a pass/fail status is sent back to the
+# portfolio commit.
+
+on:
+  repository_dispatch:
+    types: [portfolio-deployed]
+  workflow_dispatch:
+    inputs:
+      env:
+        description: Environment config file (env/<env>.yml)
+        default: prod
+        type: string
+      profile:
+        description: Maven suite profile
+        default: portfolio-prod-smoke
+        type: choice
+        options:
+          - portfolio-prod-smoke
+          - portfolio-smoke
+          - portfolio-regression
+  schedule:
+    - cron: '0 2 * * *'   # nightly regression, ~02:00 UTC
+
+permissions:
+  contents: write   # needed to publish the gh-pages report branch
+
+concurrency:
+  group: portfolio-tenant
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TENANT_ENV: ${{ github.event.inputs.env || 'prod' }}
+      # dispatch -> prod smoke; schedule -> regression; manual -> chosen input
+      PROFILE: ${{ github.event.inputs.profile || (github.event_name == 'schedule' && 'portfolio-regression' || 'portfolio-prod-smoke') }}
+      TARGET_URL: ${{ github.event.client_payload.url }}
+      PORTFOLIO_SHA: ${{ github.event.client_payload.sha }}
+      PORTFOLIO_REPO: kritagya20/portfolio-website-react
+      PAGES_BASE: https://kritagya20.github.io/multi-tenant-web-automation
+
+    steps:
+      - name: Checkout automation repo
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17 (with Maven cache)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Show Chrome version
+        run: google-chrome --version || true
+
+      - name: Run portfolio suite
+        id: mvn
+        continue-on-error: true
+        run: |
+          echo "env=$TENANT_ENV  profile=$PROFILE  target=${TARGET_URL:-from env/$TENANT_ENV.yml}"
+          mvn -B -ntp test -pl tenants/portfolio-site -am \
+            -Dframework.skipTests \
+            -P"$PROFILE" \
+            -Denv="$TENANT_ENV" \
+            -Dbrowser=chrome-headless
+
+      - name: Locate (and if needed regenerate) the report
+        id: report
+        if: always()
+        run: |
+          DIR=$(ls -dt tenants/portfolio-site/ExtentReports/portfolio-site-portfolio/*/ 2>/dev/null | head -1)
+          if [ -z "$DIR" ]; then
+            echo "No report directory was produced."
+            echo "dir=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          DIR=${DIR%/}
+          if [ ! -f "$DIR/insights.html" ] && ls "$DIR"/runJson/*.json >/dev/null 2>&1; then
+            echo "insights.html missing (run was killed) - regenerating from runJson."
+            mvn -q -ntp -pl framework/framework-core exec:java \
+              -Dexec.mainClass=com.web.automation.reporting.ReportRegenerator \
+              -Dexec.args="$DIR" || true
+          fi
+          echo "dir=$DIR" >> "$GITHUB_OUTPUT"
+          echo "Report at: $DIR"
+
+      - name: Upload report artifact
+        if: always() && steps.report.outputs.dir != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-insights-${{ github.run_id }}
+          path: ${{ steps.report.outputs.dir }}
+          retention-days: 14
+
+      - name: Stage report for GitHub Pages
+        if: always() && steps.report.outputs.dir != ''
+        run: |
+          DEST="publish/reports/portfolio/${{ github.run_id }}"
+          mkdir -p "$DEST"
+          cp -r "${{ steps.report.outputs.dir }}/." "$DEST/"
+          mkdir -p publish/reports/portfolio
+          {
+            echo '<!doctype html><meta charset="utf-8"><title>Portfolio runs</title>'
+            echo '<meta http-equiv="refresh" content="0; url=./${{ github.run_id }}/insights.html">'
+            echo '<a href="./${{ github.run_id }}/insights.html">Latest portfolio run</a>'
+          } > publish/reports/portfolio/index.html
+
+      - name: Publish report to gh-pages
+        if: always() && steps.report.outputs.dir != ''
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./publish
+          keep_files: true   # accumulate per-run folders instead of wiping
+
+      - name: Report status back to the portfolio commit
+        if: always() && env.PORTFOLIO_SHA != ''
+        env:
+          STATUS_TOKEN: ${{ secrets.PORTFOLIO_STATUS_TOKEN }}
+        run: |
+          if [ -z "$STATUS_TOKEN" ]; then
+            echo "PORTFOLIO_STATUS_TOKEN not set - skipping commit status."
+            exit 0
+          fi
+          STATE=$([ "${{ steps.mvn.outcome }}" = "success" ] && echo success || echo failure)
+          URL="$PAGES_BASE/reports/portfolio/${{ github.run_id }}/insights.html"
+          curl -sSL -X POST \
+            -H "Authorization: Bearer $STATUS_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$PORTFOLIO_REPO/statuses/$PORTFOLIO_SHA" \
+            -d "{\"state\":\"$STATE\",\"context\":\"multi-tenant-automation/prod-smoke\",\"target_url\":\"$URL\",\"description\":\"Selenium prod smoke\"}" \
+            -o /dev/null -w "commit status -> %{http_code}\n"
+
+      - name: Reflect test result
+        if: always()
+        run: |
+          if [ "${{ steps.mvn.outcome }}" != "success" ]; then
+            echo "::error::Portfolio suite failed - see the published insights.html report."
+            exit 1
+          fi
+          echo "Portfolio suite passed."
