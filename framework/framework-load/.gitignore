@@ -1,0 +1,20 @@
+# Secrets and environment-specific fixtures (never commit)
+**/config/.env
+**/config/fixtures.*.json
+!**/config/fixtures.mock.json
+
+# Generated data pools and raw seed ledgers
+**/data/pools/*
+!**/data/pools/.gitkeep
+**/data/ledger/*
+!**/data/ledger/.gitkeep
+
+node_modules/
+
+# Editor / IDE settings
+.idea/
+.vscode/
+*.iml
+
+# Local scratch files
+temp/

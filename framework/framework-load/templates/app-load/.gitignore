@@ -1,0 +1,10 @@
+# Load setup of this app (framework-load): secrets, environment fixtures and generated data never get committed.
+config/.env
+config/fixtures.*.json
+!config/fixtures.mock.json
+
+# Generated data pools (rebuilt before every run: test data is consumed) and the raw seed ledger
+data/pools/*
+!data/pools/.gitkeep
+data/ledger/*
+!data/ledger/.gitkeep

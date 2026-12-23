@@ -1,0 +1,26 @@
+{
+  "_comment": "paths: the app load folders (tenants/*/src/load/<a> in a tenant module, tenants/*/<t>-<a>/src/load per app module) import k6 but have no node_modules of their own. Type check only (tsc --noEmit, gate G14). Node 24 and k6 both strip types at run time, so nothing is compiled. erasableSyntaxOnly forbids enums/namespaces/parameter properties that type stripping cannot handle.",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "types": ["node", "k6"],
+    "paths": {
+      "k6": ["./node_modules/@types/k6/index.d.ts"],
+      "k6/*": ["./node_modules/@types/k6/*/index.d.ts", "./node_modules/@types/k6/*"]
+    },
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["core/**/*.ts", "tests/**/*.ts", "../../tenants/*/*/src/load/**/*.ts", "../../tenants/*/src/load/*/**/*.ts"],
+  "exclude": ["node_modules", "reports"]
+}

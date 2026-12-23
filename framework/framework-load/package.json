@@ -1,0 +1,31 @@
+{
+  "name": "perf-platform",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Load + correctness engine (k6 generator, Node control plane). Each app keeps its load setup in its own module: tenants/<t>/src/load/<a> in a tenant module, tenants/<t>/<t>-<a>/src/load per app module.",
+  "engines": {
+    "node": ">=24"
+  },
+  "perf": {
+    "k6Version": "2.3.0"
+  },
+  "scripts": {
+    "perf": "node core/node/cli/main.ts",
+    "gates": "node core/node/cli/main.ts gates",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "format": "biome format --write",
+    "lint": "biome check && node core/node/cli/lint-app-load-dirs.ts",
+    "test": "node --import ./tests/support/register-k6.ts --test \"tests/**/*.test.ts\"",
+    "check": "npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.8",
+    "@types/k6": "2.3.1",
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "_comment": "Marks the app load flows as ES modules for Node and tsc (framework/framework-load type-checks them).",
+  "private": true,
+  "type": "module"
+}

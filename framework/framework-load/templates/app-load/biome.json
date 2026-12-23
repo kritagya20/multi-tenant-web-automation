@@ -1,0 +1,16 @@
+{
+  "$schema": "../../../../../framework/framework-load/node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["../../../../../framework/framework-load/biome.json"],
+  "vcs": { "enabled": false },
+  "files": {
+    "includes": [
+      "**/*.ts",
+      "**/*.json",
+      "!data/pools",
+      "!data/ledger",
+      "!config/fixtures.*.json",
+      "config/fixtures.mock.json",
+      "!node/golden/*.json"
+    ]
+  }
+}
