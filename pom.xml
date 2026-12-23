@@ -18,6 +18,7 @@
 
     <modules>
         <module>framework/framework-core</module>
+        <module>framework/framework-ui</module>
     </modules>
 
     <properties>
