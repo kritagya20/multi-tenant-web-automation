@@ -1,0 +1,76 @@
+# IDE/Editor-specific files
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+*.stackdump
+[Tt]rash/
+*.lnk
+
+# Build artifacts and compiled code
+bin/
+build/
+target/
+out/
+dist/
+node_modules/
+__pycache__/
+*.class
+*.pyc
+*.jar
+*.war
+
+# Log files and temporary files
+ExtentReports/
+Logs/
+Reports/
+logs/
+temp/
+tmp/
+*.log
+*.tmp
+npm-debug.log*
+# Surefire/failsafe reports
+TEST-*.xml
+
+# Sensitive Data/Environment Variables
+.env
+config/*.properties
+config/*.yml
+*.apikey
+*.credentials
+config.properties
+
+ExtentReports/*
+
+
+# Local agent workspaces (AGENTS.md itself is tracked)
+.agents/
+
+
+# Local notes (not tracked)
+docs/
+
+# Local secrets read by the layered configuration (never commit)
+.taf-secrets.yml
+secrets/
+*.pem
+*.key
+*.p12
+*.jks
+.env.*
+# Exported resolved configs contain secrets
+**/target/exports/
+
+# App load setups keep their own docs (RUNBOOK, PLAN) tracked
+!tenants/*/*/src/load/docs/
+!tenants/*/src/load/*/docs/

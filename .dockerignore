@@ -1,0 +1,18 @@
+# Ignore VCS and IDE files
+.git
+.idea
+
+# Ignore build/test output
+target
+logs
+ExtentReports
+
+# Ignore local OS noise
+*.DS_Store
+Thumbs.db
+
+# do not include local env files if added later
+.env
+# local secrets
+.taf-secrets.yml
+secrets/

@@ -1,0 +1,51 @@
+# Framework-wide defaults for tuning values every run may override in its app or environment layer.
+framework:
+  # An API call slower than this is flagged "slow" in network capture and insights (milliseconds).
+  slowApiThresholdMs: 400
+  report:
+    # Max API/network calls kept per test in the run JSON. Error and slow calls are kept first, then the rest in call
+    # order up to this many; 0 or negative keeps all. Bounds report size when a chatty E2E test makes many XHR/Fetch calls.
+    maxApiCallsPerTest: 120
+  logging:
+    # How secret values (passwords, tokens, keys, OTPs, pool names) are shown in logs, reports and error messages:
+    # the last lastChars characters are replaced by maskChar, the rest is printed as it is ("9876543210" -> "987654****").
+    # enabled: false prints secrets in full (local debugging only).
+    # LoggerUtils.debugger lines are never masked: they are shown only with debugger=true, for local debugging, where the
+    # exact value is needed.
+    masking:
+      enabled: true
+      lastChars: 4
+      maskChar: "*"
+  ui:
+    # The HTML attribute the app's frontend puts its test ids in. Locator builders (DynamicLocatorHelper) use it;
+    # an app whose frontend uses another attribute (for example test-id) overrides it in its app.yml.
+    testIdAttribute: "data-testid"
+    # CSS selectors of loading indicators. BrowserActions.waitForPageReady waits until none of them is showing. An app
+    # adds its own spinner classes in its app.yml; an empty value skips the check.
+    loaderSelectors: "[data-loading], .loading, .spinner, .loader"
+  quality:
+    # AccessibilityScan (framework-ui): the axe-core rule tags to run (WCAG 2.1 A and AA) and the lowest impact that
+    # fails a check (minor, moderate, serious, critical). Lower impacts are logged, not failed. An app allows a known
+    # violation in its app.yml with framework.quality.a11y.allow.<rule-id>: "<the defect it stands for>".
+    a11y:
+      tags: "wcag2a, wcag2aa, wcag21a, wcag21aa"
+      failOn: "serious"
+  api:
+    # REST calls (framework-api): connection set-up and response wait limits, in milliseconds.
+    connectTimeoutMs: 15000
+    readTimeoutMs: 30000
+    # When true every REST response is checked for leaked internals (stack traces, exception names, server paths).
+    responseLeakCheck: true
+  database:
+    # A single query is cancelled after this many seconds.
+    queryTimeoutSeconds: 60
+    # DatabaseAccessor.getRow / getSingleValue / getObject wait this long for the row to appear, polling at the interval.
+    # Plain reads (getRows, QueryExecutor) never retry: an empty result is returned at once.
+    awaitRow:
+      timeoutMs: 7500
+      pollIntervalMs: 500
+    pool:
+      # Connections per database and JVM; a database may set databases.<name>.pool.maxSize instead.
+      maxSize: 4
+      # How long a query waits for a free connection before failing.
+      connectionTimeoutMs: 15000
